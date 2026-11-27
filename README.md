@@ -5,15 +5,19 @@
 <h1 align="center">Software RSI</h1>
 
 <p align="center">
-  <strong>Recursive Software Improvement for coding agents.</strong><br>
-  Run bounded experiments, measure each change against a fixed baseline, and carry forward what passes.
+  <strong>A coding-agent workflow inspired by Google and DeepMind's recursive self-improvement research.</strong><br>
+  Agents improve software through measurable experiments and shared memory of successes and failures.
 </p>
 
 <p>
   <img src="assets/software-rsi-hero.png" width="100%" alt="A cyan switchback track passes through an amber checkpoint.">
 </p>
 
-Large codebases accumulate improvement ideas faster than teams can verify them. Software RSI gives coding agents a repeatable way to prioritize real defects and worthwhile optimizations, test small candidates, and keep the evidence for the next session. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
+Software RSI (Recursive Software Improvement) lets successive coding agents build on each other's work instead of starting over. Each agent inherits the accepted codebase and a shared experiment ledger that records what was tried, what was predicted, what was measured, and why each change was accepted, rejected, or blocked, including the failed attempts. It then runs one bounded experiment against a fixed baseline and fixed acceptance gates. Only a change that passes joins the accepted codebase. Every outcome, pass or fail, goes into the ledger so the next agent does not repeat it. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
+
+**Inspired by research, not a validated result.** The design adapts ideas from published Google Cloud AI and Google DeepMind work on recursive self-improvement of agent harnesses and on evolutionary coding agents: memory grouped by recurring problem (SIM), regression-aware gating (GUARD), regularized and bounded edits (RRSI), and candidates selected by automated evaluation (AlphaEvolve). [RESEARCH.md](RESEARCH.md) links each source and states what was adapted and what was left out. Those papers report results on research benchmarks, mostly for agent harnesses, not for product software. Applying them to real codebases is an unvalidated adaptation, and in this project's small synthetic comparison with v0.1.0 no measurable improvement was found. Software RSI is an independent project, not affiliated with or endorsed by Google or DeepMind.
+
+**What it needs.** The skill runs one bounded experiment at a time. Repeated cycles, where one agent hands off to the next, need an orchestrator you authorize: a person who starts each session, or a scheduler and agent facilities your project permits. The skill creates no schedules and grants no permissions. Gains are not guaranteed, and a cycle can end with a rejected, inconclusive, or blocked result, which is recorded too.
 
 **Version 1.0.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
