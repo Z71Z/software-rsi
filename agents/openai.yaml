@@ -1,0 +1,6 @@
+interface:
+  display_name: "Software RSI"
+  short_description: "Run bounded, evidence-driven software experiments"
+  default_prompt: "Use $software-rsi on this project; improve it under current constraints and approved scope."
+policy:
+  allow_implicit_invocation: false
