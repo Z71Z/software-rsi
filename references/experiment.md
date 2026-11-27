@@ -2,6 +2,8 @@
 
 Map these fields to the project's existing ledger when available. Append the declaration, including the prediction, before implementation and link subsequent entries to the same experiment ID. Give related attempts the same problem ID so later sessions can see what was tried, predicted, and observed for that problem. Use exact immutable revisions and evidence links in real records. Mark unavailable actuals as unknown.
 
+For long or shared runs, see [experiment continuity](continuity.md) for retrieval, checkpoint and handoff records, and the optional preflight contract.
+
 ```yaml
 id: "rsi-007"
 problem: "parse-latency"

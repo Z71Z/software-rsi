@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-11-27)
+
+- Retrieve a bounded set of relevant lessons by problem and scope. Verify source links and applicability, and append corrections, retirement, and supersession to the existing ledger.
+- Checkpoint ownership, exact revisions, run status, and remaining budget before costly work. Resume valid evidence, preserve concurrent edits, and coordinate appends through existing project controls.
+- Preflight frozen evaluation inputs before running checks. Add an optional local Python checker for JSON contract and checkpoint consistency, with no command execution.
+- Install the continuity reference and checker on both hosts. Add a bounded quickstart, pinned public workflow comparisons, and offline test cases.
+
 ## 1.0.0 (2026-11-27)
 
 First stable release. The skill text, the installer, and the evidence below are the tested state of this tag.

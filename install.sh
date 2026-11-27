@@ -39,7 +39,7 @@ while [ $# -gt 0 ]; do
 done
 
 src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
-for f in SKILL.md LICENSE references/experiment.md agents/openai.yaml; do
+for f in SKILL.md LICENSE references/experiment.md references/continuity.md scripts/preflight.py agents/openai.yaml; do
   [ -f "$src/$f" ] && [ ! -L "$src/$f" ] || die "missing or symlinked source file: $src/$f"
 done
 
@@ -67,9 +67,10 @@ mkdir "$dest" || die "could not create $dest"
 trap 'rm -rf "$dest"' EXIT
 trap 'exit 1' HUP INT TERM
 
-mkdir "$dest/references"
+mkdir "$dest/references" "$dest/scripts"
 cp "$src/LICENSE" "$dest/LICENSE"
-cp "$src/references/experiment.md" "$dest/references/experiment.md"
+cp "$src/references/experiment.md" "$src/references/continuity.md" "$dest/references/"
+cp "$src/scripts/preflight.py" "$dest/scripts/preflight.py"
 
 if [ "$host" = claude ]; then
   # Claude Code-only frontmatter stays out of the canonical SKILL.md, whose keys Codex validates.

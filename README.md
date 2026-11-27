@@ -13,33 +13,27 @@
   <img src="assets/software-rsi-hero.png" width="100%" alt="A cyan switchback track passes through an amber checkpoint.">
 </p>
 
-Software RSI (Recursive Software Improvement) lets successive coding agents build on each other's work instead of starting over. Each agent inherits the accepted codebase and a shared experiment ledger that records what was tried, what was predicted, what was measured, and why each change was accepted, rejected, or blocked, including the failed attempts. It then runs one bounded experiment against a fixed baseline and fixed acceptance gates. Only a change that passes joins the accepted codebase. Every outcome, pass or fail, goes into the ledger so the next agent does not repeat it. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
+Software RSI (Recursive Software Improvement) lets successive coding agents build on earlier work. Each agent inherits the accepted codebase and a shared experiment ledger that records what was tried, predicted, and measured. It runs one bounded experiment against a fixed baseline and fixed acceptance gates. The ledger preserves failed attempts and linked lessons so future agents can avoid repeating work where the evidence still applies. Only a change that passes joins the accepted codebase. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
 
 **Inspired by research, not a validated result.** The design adapts ideas from published Google Cloud AI and Google DeepMind work on recursive self-improvement of agent harnesses and on evolutionary coding agents: memory grouped by recurring problem (SIM), regression-aware gating (GUARD), regularized and bounded edits (RRSI), and candidates selected by automated evaluation (AlphaEvolve). [RESEARCH.md](RESEARCH.md) links each source and states what was adapted and what was left out. Those papers report results on research benchmarks, mostly for agent harnesses, not for product software. Applying them to real codebases is an unvalidated adaptation, and in this project's small synthetic comparison with v0.1.0 no measurable improvement was found. Software RSI is an independent project, not affiliated with or endorsed by Google or DeepMind.
 
 **What it needs.** The skill runs one bounded experiment at a time. Repeated cycles, where one agent hands off to the next, need an orchestrator you authorize: a person who starts each session, or a scheduler and agent facilities your project permits. The skill creates no schedules and grants no permissions. Gains are not guaranteed, and a cycle can end with a rejected, inconclusive, or blocked result, which is recorded too.
 
-**Version 1.0.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
+**Version 1.1.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
 ## Quickstart
 
-1. Install the skill for your agent as described below.
-2. In your project, specify the objective, scope, budget, accepted baseline revision, and required checks. Use the project's existing authorization and review rules.
-3. Invoke the skill explicitly and start with one experiment.
+Install the skill, then start one experiment with `/software-rsi` in Claude Code or `Use $software-rsi` in Codex. For a parser project with an existing local benchmark, append a request like this.
 
-In Claude Code, start the message with the slash command:
+> Run one 30-minute experiment to reduce median parser latency by at least 10% while preserving exact output. Pin the accepted main commit, evaluator, synthetic fixture and dependency lock before editing. Limit changes to `src/parser.py`. From each checkout root, run `python3 bench.py --runs 30` within three minutes and `python3 -m unittest` within two minutes. Use existing review and save the outcome in the project ledger. Use local synthetic data and zero external spend.
 
-> /software-rsi Run one bounded experiment on this project. Use the current accepted revision and tests, stay within the approved scope and budget, and record the result.
-
-In Codex:
-
-> Use $software-rsi to run one bounded experiment on this project. Use the current accepted revision and tests, stay within the approved scope and budget, and record the result.
+Use a plain [experiment record](references/experiment.md) for this setup. For shared or costly work, the [continuity reference](references/continuity.md) shows a handoff that reuses completed checks and avoids a failed path, plus an optional JSON contract and preflight checker.
 
 ## Install
 
-The package uses the Agent Skills layout. [`SKILL.md`](SKILL.md) is the single canonical skill for every host, [`references/`](references/experiment.md) holds the ledger template, and [`agents/openai.yaml`](agents/openai.yaml) supplies optional Codex metadata that disables implicit invocation.
+The package uses the Agent Skills layout. [`SKILL.md`](SKILL.md) is canonical for both hosts. The [experiment](references/experiment.md) and [continuity](references/continuity.md) references work with existing project ledgers. [`agents/openai.yaml`](agents/openai.yaml) disables implicit invocation in Codex.
 
-Clone the repository at the `v1.0.0` tag, or download that release's source archive, and review [`install.sh`](install.sh). It copies files from the local checkout and performs no downloads, settings changes, or permission changes. From the checkout, run one of these commands in a POSIX shell. Running it with `sh` works even if an archive dropped the executable bit:
+Clone the repository at the `v1.1.0` tag, or download that release's source archive, and review [`install.sh`](install.sh). It copies files from the local checkout and performs no downloads, settings changes, or permission changes. Run one of these commands in a POSIX shell.
 
 ```sh
 sh install.sh claude                       # ~/.claude/skills/software-rsi
@@ -48,18 +42,18 @@ sh install.sh codex                        # ~/.agents/skills/software-rsi
 sh install.sh codex --project /path/repo   # /path/repo/.agents/skills/software-rsi
 ```
 
-The installer copies `SKILL.md`, `LICENSE`, and `references/experiment.md`. For Claude Code it adds `disable-model-invocation: true` to the installed frontmatter, so Claude runs the skill only when you type `/software-rsi`. Per the Claude Code docs, the same setting also keeps a session-scoped scheduled task from running the skill as its prompt. The skill creates no schedules of its own. That key stays out of the canonical file because Codex's skill validator rejects keys it does not recognize. For Codex it also copies `agents/openai.yaml`. The installer refuses to touch an existing destination and refuses a project whose `.claude` or `.agents` entry is a symlink. To upgrade, move the old copy out of the skills directory yourself and rerun the installer. To uninstall, delete the installed `software-rsi` directory. Install in one scope per host, because both hosts also discover a same-named copy in the other scope. Claude Code then prefers the personal copy.
+The installer copies `SKILL.md`, `LICENSE`, both files in `references/`, and the optional `scripts/preflight.py` checker. The checker uses Python 3 and its standard library. The rest of the skill works without Python. For Claude Code, the installer adds `disable-model-invocation: true` to the installed frontmatter. For Codex, it also copies `agents/openai.yaml`. The installer refuses an existing destination or a symlinked project install path. To upgrade, move the old copy out of the skills directory and rerun the installer. To uninstall, delete the installed `software-rsi` directory. Install in one scope per host. Both hosts can discover a same-named copy in the other scope, and Claude Code prefers the personal copy.
 
 Without a POSIX shell, copy the same files into the destination by hand. For Claude Code, add `disable-model-invocation: true` before the closing `---` of the frontmatter.
 
-| Host | Evidence (Linux, November 27, 2026) | Invocation |
+| Host | v1.0.0 discovery and invocation evidence (Linux, November 27, 2026) | Invocation |
 | --- | --- | --- |
-| Claude Code 2.1.332 | Loaded as a personal and a project skill in a disposable HOME and project, and `claude plugin validate --strict` passed. A headless `claude -p "/software-rsi ..."` run in a project install loaded the skill and answered from its text. With the manual-only setting, a natural-language request matching the description did not trigger the skill in 0 of 3 runs. Without the setting it did in 3 of 3. | `/software-rsi` works. |
+| Claude Code 2.1.332 | Loaded as a personal and a project skill in a disposable HOME and project, and `claude plugin validate --strict` passed. A headless `claude -p "/software-rsi ..."` run in a project install loaded the skill and answered from its text. A natural-language request triggered the skill in 0 of 3 runs with the manual-only setting and in 3 of 3 without it. | `/software-rsi` works. |
 | Codex CLI 0.172.0 | An offline app-server `skills/list` probe found the user-scoped copy from two unrelated directories and the repo-scoped copy in the project. `quick_validate.py` passes on the canonical and installed `SKILL.md`. A headless `codex exec "Use $software-rsi ..."` in a project install answered from the skill's text. | `$software-rsi` works. |
 | Codex or Claude in T3 | Not separately verified. T3 uses each host's own discovery. | Untested |
 | Antigravity and other hosts | Not verified. Point the agent at `SKILL.md` manually. | Manual |
 
-These runs show that each host finds, loads, and follows the skill. They do not show that the loop improves a real project. See the [research basis](RESEARCH.md#validation-status) for what was and was not measured.
+See the [validation history](RESEARCH.md#validation-status) for the scope of those runs and the [v1.1.0 checks](RESEARCH.md#v110-validation) for the offline comparison and packaging checks.
 
 For manual use, keep the package accessible to the agent and use this prompt, substituting the actual path:
 
@@ -96,7 +90,7 @@ All numbers are hypothetical. Each candidate is compared with the same 40 ms bas
 | Rejected candidate | A shortcut reaches 31 ms median and drops an empty field. Record the output regression and preserve the prior accepted baseline. |
 | Lesson | Compare equivalent outputs alongside timing. Carry forward only the measured gain that preserves behavior. |
 
-The [research basis](RESEARCH.md) explains which safeguards come from recent harness self-improvement research, what was not adopted, and what remains unvalidated for product code.
+The [research basis](RESEARCH.md) traces the safeguards to harness research and [compares documented designs](RESEARCH.md#related-engineering-workflows) from other public workflows.
 
 See [contribution guidance](CONTRIBUTING.md) for proposing changes and [security reporting](SECURITY.md) for sensitive reports.
 
