@@ -15,43 +15,51 @@
 
 Large codebases accumulate improvement ideas faster than teams can verify them. Software RSI gives coding agents a repeatable way to prioritize real defects and worthwhile optimizations, test small candidates, and keep the evidence for the next session. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
 
-**Version 0.1.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Changelog](CHANGELOG.md)
+**Version 0.2.0-dev** on `main` (unreleased; latest release [v0.1.0](https://github.com/zznorthstar/software-rsi/releases/tag/v0.1.0)) · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
 ## Quickstart
 
-1. Install the skill or open its instructions using the manual option below.
+1. Install the skill for your agent as described below.
 2. In your project, specify the objective, scope, budget, accepted baseline revision, and required checks. Use the project's existing authorization and review rules.
-3. In Codex, invoke the skill explicitly. Start with one experiment.
+3. Invoke the skill explicitly and start with one experiment.
+
+In Claude Code, start the message with the slash command:
+
+> /software-rsi Run one bounded experiment on this project. Use the current accepted revision and tests, stay within the approved scope and budget, and record the result.
+
+In Codex:
 
 > Use $software-rsi to run one bounded experiment on this project. Use the current accepted revision and tests, stay within the approved scope and budget, and record the result.
 
 ## Install
 
-The package uses the Agent Skills layout. [`SKILL.md`](SKILL.md) is the entry point, [`references/`](references/experiment.md) holds the ledger template, and [`agents/openai.yaml`](agents/openai.yaml) supplies optional Codex metadata and disables implicit invocation.
+The package uses the Agent Skills layout. [`SKILL.md`](SKILL.md) is the single canonical skill for every host, [`references/`](references/experiment.md) holds the ledger template, and [`agents/openai.yaml`](agents/openai.yaml) supplies optional Codex metadata that disables implicit invocation.
 
-Download the [v0.1.0 source](https://github.com/zznorthstar/software-rsi/releases/tag/v0.1.0) and unpack it. From the source directory, run this in a POSIX shell to install into Codex's user-scoped skill directory:
+Clone the repository, or download a source archive, and review [`install.sh`](install.sh). It copies files from the local checkout and performs no downloads, settings changes, or permission changes. From the checkout, run one of these commands in a POSIX shell:
 
 ```sh
-skill_dir="$HOME/.agents/skills/software-rsi"
-mkdir -p "$HOME/.agents/skills" &&
-  mkdir "$skill_dir" &&
-  mkdir "$skill_dir/agents" "$skill_dir/references" &&
-  cp SKILL.md LICENSE "$skill_dir/" &&
-  cp agents/openai.yaml "$skill_dir/agents/openai.yaml" &&
-  cp references/experiment.md "$skill_dir/references/experiment.md"
+./install.sh claude                       # ~/.claude/skills/software-rsi
+./install.sh claude --project /path/repo  # /path/repo/.claude/skills/software-rsi
+./install.sh codex                        # ~/.agents/skills/software-rsi
+./install.sh codex --project /path/repo   # /path/repo/.agents/skills/software-rsi
 ```
 
-The command stops if the destination already exists. Start from the package root with the required files present. Open a fresh Codex session from your project and use the quickstart prompt.
+The installer copies `SKILL.md`, `LICENSE`, and `references/experiment.md`. For Claude Code it adds `disable-model-invocation: true` to the installed frontmatter, so Claude runs the skill only when you type `/software-rsi`. Per the Claude Code docs, the same setting also keeps a session-scoped scheduled task from running the skill as its prompt. The skill creates no schedules of its own. That key stays out of the canonical file because Codex's skill validator rejects keys it does not recognize. For Codex it also copies `agents/openai.yaml`. The installer refuses to touch an existing destination and refuses a project whose `.claude` or `.agents` entry is a symlink. To upgrade, move the old copy out of the skills directory yourself and rerun the installer. To uninstall, delete the installed `software-rsi` directory. Install in one scope per host, because both hosts also discover a same-named copy in the other scope. Claude Code then prefers the personal copy.
 
-| Environment | Discovery evidence and usage |
-| --- | --- |
-| Codex CLI 0.172.0 on Linux | An offline `skills/list` probe found the installed public package as an enabled user-scoped skill from two unrelated working directories. |
-| Codex in T3 v0.1.10 | The bundled implementation uses Codex's discovery API. Live picker behavior and invocation have yet to be verified. |
-| Claude, Antigravity, and other hosts | Automatic discovery has yet to be verified. Use the manual option if your agent can read local files and follow project instructions. |
+Without a POSIX shell, copy the same files into the destination by hand. For Claude Code, add `disable-model-invocation: true` before the closing `---` of the frontmatter.
+
+| Host | Discovery evidence | Invocation |
+| --- | --- | --- |
+| Claude Code 2.1.332 on Linux | In a disposable HOME and project, a startup debug log loaded the personal and project copies, and `claude plugin validate --strict` passed. No credentials were present, so the probe made no model call. In A/B runs the model-facing listing held 13 skills with the flag, as without the skill, and 14 without the flag. | `/software-rsi` is untested live. The layout and frontmatter follow the [skills docs](https://code.claude.com/docs/en/skills). |
+| Codex CLI 0.172.0 on Linux | In a disposable HOME, an offline app-server `skills/list` probe found the user-scoped copy as enabled from two unrelated directories, plus the repo-scoped copy inside the project. The canonical and Codex-installed `SKILL.md` pass Codex's `quick_validate.py`. | `$software-rsi` is untested live in this release. |
+| Codex or Claude in T3 | Not verified for this release. | Untested |
+| Antigravity and other hosts | Not verified. Point the agent at `SKILL.md` manually. | Manual |
 
 For manual use, keep the package accessible to the agent and use this prompt, substituting the actual path:
 
 > Read Software RSI at `<absolute-path-to-SKILL.md>`. Use its workflow for one experiment within this project's approved scope and current constraints.
+
+A Claude Code plugin or marketplace is not offered. A plugin would put the skill under a plugin namespace, and keeping the manual-only setting would require the Claude-only key in the shared `SKILL.md`. A plain skill directory is simpler and is supported by both hosts.
 
 ## The loop
 
@@ -67,7 +75,7 @@ flowchart LR
     G -->|"Evidence and budget remain"| B
 ```
 
-Hard gates include security, privacy, data integrity, approved behavior, and test integrity. A failed gate rules out acceptance regardless of the measured gain. Use approved data, permissions, and review. Keep the project ledger append-only. Release actions follow the project's existing controls. The skill is opt-in guidance with no runtime dependencies or bundled scheduler. Stop when budget, evidence, or expected returns run out.
+Hard gates include security, privacy, data integrity, approved behavior, and test integrity. A failed gate or a newly broken check that passed on the baseline rules out acceptance regardless of the measured gain. Checks that already failed on the baseline are recorded as existing defects instead of being blamed on the candidate. Use approved data, permissions, and review. Keep the project ledger append-only. Release actions follow the project's existing controls. The skill is opt-in guidance with no runtime dependencies or bundled scheduler. Stop when budget, evidence, or expected returns run out.
 
 ## Example experiment
 
@@ -81,6 +89,8 @@ All numbers are hypothetical. Each candidate is compared with the same 40 ms bas
 | Accepted candidate | Buffer reuse reaches 35 ms median and 51 ms p95. Outputs match, all 82 tests pass on both revisions, and required review passes. Advance the local baseline after checking ancestry. |
 | Rejected candidate | A shortcut reaches 31 ms median and drops an empty field. Record the output regression and preserve the prior accepted baseline. |
 | Lesson | Compare equivalent outputs alongside timing. Carry forward only the measured gain that preserves behavior. |
+
+The [research basis](RESEARCH.md) explains which safeguards come from recent harness self-improvement research, what was not adopted, and what remains unvalidated for product code.
 
 See [contribution guidance](CONTRIBUTING.md) for proposing changes and [security reporting](SECURITY.md) for sensitive reports.
 

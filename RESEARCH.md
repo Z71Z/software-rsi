@@ -1,0 +1,37 @@
+# Research basis
+
+Software RSI borrows a few safeguards from recent research on recursive self-improvement of agent harnesses. The sources below were read from their primary pages on November 27, 2026. They study a frozen model with an editable harness (prompts, skills, tools, memory, control flow) on research benchmarks. Software RSI applies similar discipline to **product code under human governance**. That transfer is an unvalidated adaptation. Nothing here shows that these rules improve real projects, and none of the reported gains carry over to this skill by citation.
+
+## Sources
+
+| Source | Affiliation and date | Method studied | Reported result and stated limits |
+| --- | --- | --- | --- |
+| [GUARD](https://arxiv.org/abs/2611.23476) | Google Cloud; arXiv v1, Nov 17, 2026 | Pre-execution checklists of atomic checks. Paired regret separates criteria the latest edit newly broke from unsolved gaps and pins mastered criteria. A Soft-HURT gate promotes an edit only when gains outweigh regressions. Rejected edits go to a ledger and are not re-executed. Specialized fixes are scoped with explicit preconditions. | Fewer regressions and less forgetting across four benchmark settings. Its non-regression theorem covers the self-review objective on each round's gated task buffer, not held-out accuracy, and the bound is asymptotic rather than a finite-sample certificate. |
+| [Self-Improvement Memory (SIM)](https://arxiv.org/abs/2611.18856) | Google Cloud AI, Google DeepMind, Penn State; Nov 13, 2026 | Memory for the optimizer, grouped by recurring harness problem, with each attempt's rationale, predicted and observed outcomes, and context (domain, benchmark, policy, round). Evolve and held-out sets stay disjoint. | Higher final scores than harness-only continuation across dataset and model transitions; +2.36 points mean over ten paired coding runs (p = 0.003). Repeated runs cover coding only. It records only the selected candidate per round, and the authors note a self-modifying harness can satisfy an evaluator without solving the task. |
+| [RRSI](https://arxiv.org/abs/2609.24972) | Google Cloud AI Research with Stanford, WashU, UNC; v1 Sep 21, v3 Oct 4, 2026 | Annealed limit on edits per candidate. History of every evaluated candidate, including rejected ones. Exploration of untried components when progress stalls within noise. A pre-evaluation critic rejects benchmark-specific edits. A noise-band floor, cost-aware acceptance, and pruning of unproductive components. | Up to +6.0 points in distribution and up to +4.3 on five out-of-distribution benchmarks, with 30% fewer policy tokens than unregularized evolution. It depends on a finite evolve set and on hyperparameters. |
+| [Dream-RSI](https://arxiv.org/abs/2609.14858) | University of Maryland, Google DeepMind, University of Virginia; v1 Sep 14, v2 Oct 6, 2026 | Replays recorded discovery trees to evaluate an exploration policy offline. Replay reveals only outcomes already stored and generates no new candidates. | Competitive quality and better discovery efficiency in several of nine tasks. In one kernel task, injecting abstracted directional insights into prompts lowered final performance. |
+| [Harness²](https://arxiv.org/abs/2610.14224) | Google Cloud AI Research, Northwestern; Oct 9, 2026 | Propose, probe, and compose against a reference execution without ground-truth verifiers, plus a second level that keeps lessons for future tasks. Lessons are kept only when execution contrasts support them. | Gains on three professional benchmarks. Probes are sensitive to execution variance and shared model bias, and they do not guarantee correctness or transfer. |
+| [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), [May 2026 update](https://deepmind.google/blog/alphaevolve-impact/) | Google DeepMind; May 14, 2025 and May 7, 2026 | Candidate programs are verified, run, and scored by automated evaluators, and an evolutionary database chooses what to build on. | Reported production gains such as 0.7% of Google's worldwide compute recovered by a Borg heuristic. DeepMind presents it for problems whose solutions can be verified automatically. |
+
+## What changed in this skill
+
+| Gap found in v0.1.0 | Change | Main source |
+| --- | --- | --- |
+| Failures were not attributed. A test failing on both revisions could reject an unrelated candidate. | Classify each check as fixed, newly broken, still failing, or still passing. A newly broken pinned or gate check rejects the candidate. An existing defect is recorded separately, and if it fails an applicable gate the decision is blocked. | GUARD |
+| Memory had experiment IDs but no recurring-problem key, prediction, or evaluation context. | Key attempts to a problem ID. Record predictions before evaluation, compare them with outcomes, and record context. Re-verify lessons when the host, model, toolchain, or evaluator changes. | SIM |
+| Overfitting was covered only by the general warning against metric gaming. | Reserve a held-out check when tuning against specific cases. Review the diff before measuring and reject logic keyed to evaluator inputs, fixture or test names, or expected outputs. | RRSI, SIM |
+| No cost or complexity term and no pruning. | Weigh added code, dependencies, configuration, and runtime cost. Prefer the simpler candidate at equal value. Removing an unproductive component is a valid scoped candidate, and unrelated or unowned work is never deleted. | RRSI |
+| No rule for stalled exploration. | After two consecutive immaterial or inconclusive attempts on one problem, switch to an untried problem or component with evidence, or exit. The count is a default, not a measured optimum. | RRSI |
+| Reuse versus rerun was unspecified. | Old evidence ranks ideas cheaply. A measurement is reused only when revision, evaluator, fixtures, and environment match exactly. Replayed or simulated evidence never counts as a measured improvement. | Dream-RSI, GUARD |
+| Lessons could be written without support. | Record a lesson only when the measured contrast supports it, with its conditions. Otherwise record none. | Harness², Dream-RSI |
+
+## Deliberately not adopted
+
+- **GUARD's Soft-HURT tradeoff.** Accepting an edit whose gains outweigh some regressions conflicts with independent hard gates. Software RSI rejects any newly broken pinned or gate check.
+- **Parallel candidate pools and composition of several candidates.** They multiply compute and blur attribution. The skill keeps one isolated candidate and allows serial comparison only when it is worth the cost.
+- **Annealed multi-edit budgets.** Software RSI already uses the sparsest setting, one attributable change.
+- **Self-editing the skill or the evaluator, and LLM self-review as the acceptance signal.** Changes to process, evaluators, or permissions still need separate human authorization. A result without approved evidence stays unresolved.
+
+## Validation status
+
+The workflow changes were checked against synthetic decision cases only. The cases in [references/experiment.md](references/experiment.md) were compared under the v0.1.0 and current rules. They confirm that the rules are internally consistent and give a clear decision. They do not show any sustained improvement on a real project. A real assessment needs the pilot and process reviews the skill already defines, run on an actual project with its own baseline.
