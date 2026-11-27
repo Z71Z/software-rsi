@@ -1,6 +1,17 @@
-# Software RSI
+<p align="center">
+  <img src="assets/software-rsi-logo.png" width="72" height="72" alt="">
+</p>
 
-**Recursive Software Improvement for coding agents.** Run bounded experiments, measure each change against a fixed baseline, and carry forward what passes.
+<h1 align="center">Software RSI</h1>
+
+<p align="center">
+  <strong>Recursive Software Improvement for coding agents.</strong><br>
+  Run bounded experiments, measure each change against a fixed baseline, and carry forward what passes.
+</p>
+
+<p>
+  <img src="assets/software-rsi-hero.png" width="100%" alt="A cyan switchback track passes through an amber checkpoint.">
+</p>
 
 Large codebases accumulate improvement ideas faster than teams can verify them. Software RSI gives coding agents a repeatable way to prioritize real defects and worthwhile optimizations, test small candidates, and keep the evidence for the next session. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
 
