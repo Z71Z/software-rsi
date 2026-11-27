@@ -61,4 +61,7 @@ check "help exits 0" 'HOME="$tmp/home" sh "$repo/install.sh" --help > /dev/null'
 
 check "no hidden or extra files installed" '[ -z "$(find "$tmp/home" "$tmp/proj" -name ".*" ! -name .claude ! -name .agents)" ]'
 
+v=$(sed -n 's/^  version: "\(.*\)"$/\1/p' "$repo/SKILL.md")
+check "skill, changelog, and README versions agree" '[ -n "$v" ] && grep -q "^## $v " "$repo/CHANGELOG.md" && grep -q "\*\*Version $v\*\*" "$repo/README.md"'
+
 [ "$fails" -eq 0 ] && echo "all install checks passed" || { echo "$fails install check(s) failed"; exit 1; }

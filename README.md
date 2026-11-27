@@ -15,7 +15,7 @@
 
 Large codebases accumulate improvement ideas faster than teams can verify them. Software RSI gives coding agents a repeatable way to prioritize real defects and worthwhile optimizations, test small candidates, and keep the evidence for the next session. The loop improves project software. Model weights, prompts, capabilities, and authority are outside its scope.
 
-**Version 0.2.0-dev** on `main` (unreleased; latest release [v0.1.0](https://github.com/zznorthstar/software-rsi/releases/tag/v0.1.0)) · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
+**Version 1.0.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
 ## Quickstart
 
@@ -35,25 +35,27 @@ In Codex:
 
 The package uses the Agent Skills layout. [`SKILL.md`](SKILL.md) is the single canonical skill for every host, [`references/`](references/experiment.md) holds the ledger template, and [`agents/openai.yaml`](agents/openai.yaml) supplies optional Codex metadata that disables implicit invocation.
 
-Clone the repository, or download a source archive, and review [`install.sh`](install.sh). It copies files from the local checkout and performs no downloads, settings changes, or permission changes. From the checkout, run one of these commands in a POSIX shell:
+Clone the repository at the `v1.0.0` tag, or download that release's source archive, and review [`install.sh`](install.sh). It copies files from the local checkout and performs no downloads, settings changes, or permission changes. From the checkout, run one of these commands in a POSIX shell. Running it with `sh` works even if an archive dropped the executable bit:
 
 ```sh
-./install.sh claude                       # ~/.claude/skills/software-rsi
-./install.sh claude --project /path/repo  # /path/repo/.claude/skills/software-rsi
-./install.sh codex                        # ~/.agents/skills/software-rsi
-./install.sh codex --project /path/repo   # /path/repo/.agents/skills/software-rsi
+sh install.sh claude                       # ~/.claude/skills/software-rsi
+sh install.sh claude --project /path/repo  # /path/repo/.claude/skills/software-rsi
+sh install.sh codex                        # ~/.agents/skills/software-rsi
+sh install.sh codex --project /path/repo   # /path/repo/.agents/skills/software-rsi
 ```
 
 The installer copies `SKILL.md`, `LICENSE`, and `references/experiment.md`. For Claude Code it adds `disable-model-invocation: true` to the installed frontmatter, so Claude runs the skill only when you type `/software-rsi`. Per the Claude Code docs, the same setting also keeps a session-scoped scheduled task from running the skill as its prompt. The skill creates no schedules of its own. That key stays out of the canonical file because Codex's skill validator rejects keys it does not recognize. For Codex it also copies `agents/openai.yaml`. The installer refuses to touch an existing destination and refuses a project whose `.claude` or `.agents` entry is a symlink. To upgrade, move the old copy out of the skills directory yourself and rerun the installer. To uninstall, delete the installed `software-rsi` directory. Install in one scope per host, because both hosts also discover a same-named copy in the other scope. Claude Code then prefers the personal copy.
 
 Without a POSIX shell, copy the same files into the destination by hand. For Claude Code, add `disable-model-invocation: true` before the closing `---` of the frontmatter.
 
-| Host | Discovery evidence | Invocation |
+| Host | Evidence (Linux, November 27, 2026) | Invocation |
 | --- | --- | --- |
-| Claude Code 2.1.332 on Linux | In a disposable HOME and project, a startup debug log loaded the personal and project copies, and `claude plugin validate --strict` passed. No credentials were present, so the probe made no model call. In A/B runs the model-facing listing held 13 skills with the flag, as without the skill, and 14 without the flag. | `/software-rsi` is untested live. The layout and frontmatter follow the [skills docs](https://code.claude.com/docs/en/skills). |
-| Codex CLI 0.172.0 on Linux | In a disposable HOME, an offline app-server `skills/list` probe found the user-scoped copy as enabled from two unrelated directories, plus the repo-scoped copy inside the project. The canonical and Codex-installed `SKILL.md` pass Codex's `quick_validate.py`. | `$software-rsi` is untested live in this release. |
-| Codex or Claude in T3 | Not verified for this release. | Untested |
+| Claude Code 2.1.332 | Loaded as a personal and a project skill in a disposable HOME and project, and `claude plugin validate --strict` passed. A headless `claude -p "/software-rsi ..."` run in a project install loaded the skill and answered from its text. With the manual-only setting, a natural-language request matching the description did not trigger the skill in 0 of 3 runs. Without the setting it did in 3 of 3. | `/software-rsi` works. |
+| Codex CLI 0.172.0 | An offline app-server `skills/list` probe found the user-scoped copy from two unrelated directories and the repo-scoped copy in the project. `quick_validate.py` passes on the canonical and installed `SKILL.md`. A headless `codex exec "Use $software-rsi ..."` in a project install answered from the skill's text. | `$software-rsi` works. |
+| Codex or Claude in T3 | Not separately verified. T3 uses each host's own discovery. | Untested |
 | Antigravity and other hosts | Not verified. Point the agent at `SKILL.md` manually. | Manual |
+
+These runs show that each host finds, loads, and follows the skill. They do not show that the loop improves a real project. See the [research basis](RESEARCH.md#validation-status) for what was and was not measured.
 
 For manual use, keep the package accessible to the agent and use this prompt, substituting the actual path:
 

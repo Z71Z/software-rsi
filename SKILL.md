@@ -3,7 +3,7 @@ name: software-rsi
 description: Run an explicitly requested software improvement loop for a large or long-running coding project, using bounded experiments, fixed acceptance gates, and a resumable project ledger.
 license: "MIT License with Commons Clause License Condition v1.0 (source-available)"
 metadata:
-  version: "0.2.0-dev"
+  version: "1.0.0"
 ---
 
 # Software RSI (Recursive Software Improvement)
