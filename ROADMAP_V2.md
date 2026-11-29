@@ -32,6 +32,12 @@ A limited private prototype uses a curated generic seed and bounded local retrie
 
 Examples of decision packets include separating process startup and serialization from native compute, checking whether evaluator drift made old evidence stale, distinguishing a callback firing from the work it was supposed to start, verifying worktree ancestry before advancing an accepted baseline, and checking whether cache prerequisites and invalidation conditions hold.
 
+### Cue resolution and evidence coverage
+
+Use a reviewed alias to resolve an equivalent label. Use a related concept to nominate evidence for inspection. Check applicability separately against observed project facts. Reconstruct prerequisites, exceptions, and provenance before showing a decision packet. Abstain when a cue is ambiguous or required context is missing. [W3C SKOS Primer](https://www.w3.org/TR/skos-primer/), [BRIGHT](https://arxiv.org/abs/2407.12883), [Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval), [RaMem](https://arxiv.org/abs/2606.22844)
+
+Longer-term comparisons can test bounded associative links, complementary evidence coverage, and recall timed to the task phase. Evaluate whether those changes preserve decision-critical context and avoid harmful matches under fixed cost and abstention rules. Experience-amortized reranking is a separate research option. These sources motivate experiments with distinct methods and evidence. [HippoRAG 2](https://proceedings.mlr.press/v267/gutierrez25a.html), [xMemory](https://arxiv.org/abs/2602.02007), [REM](https://arxiv.org/abs/2610.27377), [Experience-Amortized Reranking](https://arxiv.org/abs/2608.22767)
+
 **Gate.** Freeze hypotheses, budgets, and annotated development and held-out fixtures. Begin with a retrieval-only pilot, then compare project-local, flat retrieval, and conditional retrieval in a controlled coding-agent pilot. Measure decision-context completeness, negative transfer, abstention, no-match behavior, trigger precision, and total cost per accepted task including failures, maintenance, and repeated retrieval. Use distractor-scale tests, ablations, and fresh longitudinal tasks. Pause if gains in retrieval quality come with unacceptable harm or overhead.
 
 ## v3 · Governed meta-RSI
