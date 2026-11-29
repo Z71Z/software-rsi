@@ -1,0 +1,19 @@
+case_id,partition,description,expected_ids,strict_exit,strict_disposition,strict_selected_ids,cue_exit,cue_disposition,cue_selected_ids
+D01,development,Reviewed equivalent label rejected by strict vocabulary,F01,1,invalid_input,,0,selected,F01
+D02,development,Complementary goal and mechanism for boundary overhead,F01,0,selected,F01,0,selected,F01
+D03,development,Unknown root environment,,0,no_match,,0,missing_context,
+D04,development,Cache assessment with verified environment and required context,F02;F03;F04,0,selected,F02;F03;F04,0,selected,F02;F03;F04
+D05,development,Cache prerequisite unavailable,,0,missing_context,,0,missing_context,
+D06,development,Complete cache packet exceeds routine budget,,0,budget,,0,budget,
+F07,frozen_check,Equivalent label with mixed case and separators,F01,1,invalid_input,,0,selected,F01
+F08,frozen_check,Related concept across technologies,F01,1,invalid_input,,0,selected,F01
+F09,frozen_check,Generic concept outside the approved memory vocabulary,,1,invalid_input,,0,unmapped,
+F10,frozen_check,Ambiguous bare concept,,1,invalid_input,,0,ambiguous,
+F11,frozen_check,Negated term alongside a reviewed cue,,1,invalid_input,,0,ambiguous,
+F12,frozen_check,Unreviewed meaning-changing qualifier,,1,invalid_input,,0,unmapped,
+F13,frozen_check,Mapped concept with no matching evidence,,0,no_match,,0,no_match,
+F14,frozen_check,Evidence excluded by explicitly changed context,,0,no_match,,0,no_match,
+F15,frozen_check,Two applicable conditions with a contradiction,,0,conflict,,0,conflict,
+F16,frozen_check,Current replacement for superseded evidence,F05,0,selected,F05,0,selected,F05
+F17,frozen_check,Malformed synthetic input,,1,invalid_input,,1,invalid_input,
+F18,frozen_check,Unverified environment assertion,,1,invalid_input,,1,invalid_input,
