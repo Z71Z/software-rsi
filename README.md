@@ -21,6 +21,8 @@ Software RSI (Recursive Software Improvement) lets successive coding agents buil
 
 **Version 1.1.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
+[Draft v2 roadmap and research protocol](ROADMAP_V2.md)
+
 ## Quickstart
 
 Install the skill, then start one experiment with `/software-rsi` in Claude Code or `Use $software-rsi` in Codex. For a parser project with an existing local benchmark, append a request like this.
