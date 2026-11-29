@@ -1,27 +1,43 @@
-# Software RSI v2 roadmap
+# Software RSI roadmap through v3
 
-**November 29, 2026 · Public planning draft.** Implementation, experiments, and publication of research results require a later explicit founder go-ahead. [Z71Z-RSI-001 research protocol](research/Z71Z-RSI-001.md)
+**Public planning draft.** Stages describe questions to resolve before further work. Public implementation, release decisions, and publication of research results require separate approval. [Z71Z-RSI-001 research protocol](research/Z71Z-RSI-001.md)
 
 ## Goal
 
 Let successive, interchangeable coding models with fixed weights reuse engineering experience across projects. The central problem is finding decision-critical knowledge at bounded total cost. Semantic similarity can miss a shared failure mechanism expressed in different terms. Reading every record is unbounded, and compressing a history can discard the exception that makes its advice unsafe to apply.
 
-Each project's ledger remains authoritative for its evidence and decisions. Shared memory offers advisory lessons. Package and dependency management, permissions, acceptance, and governance stay with the project. Shared memory has no authority to change the constitution that governs it.
+## Memory and authority
 
-## Proposed design
+| Level | What it holds | Boundary |
+| --- | --- | --- |
+| Task | Current facts, active owner, and a small decision packet | Read only the evidence needed for the decision. |
+| Project | Authoritative ledger, revisions, gates, and approved procedures | Project evidence, permissions, evaluator, and constitution govern acceptance. |
+| Shared lessons | Reviewed generic claims, provenance, counterexamples, and transfer outcomes | Advisory only. Promote sanitized material explicitly. Keep raw records and project decisions local. |
+| Governed policy | Versioned retrieval and routing proposals with evaluation receipts | Human approval and rollback govern activation. Protected rules and evaluators stay outside the policy's authority. |
+
+Existing T3 workflows retain orchestration, ownership, and cadence. Shared memory supplies context to an eligible task and has no scheduler or task dispatcher. Package and dependency management stay with each project.
+
+## v1.2-exp · Private engineering prototype
+
+A limited private prototype uses a curated generic seed and bounded local retrieval. An explicitly opted-in workflow can inspect selection receipts in shadow mode. A separate treatment opt-in shows complete lesson packets. Shadow observes selection and overhead, while treatment can later be compared with flat retrieval and project-only controls. Engineering dogfood remains separate from the held-out study. The prototype stage makes no performance or release claim.
+
+**Gate.** Verify scoped opt-in, zero lesson text in shadow, complete packets or abstention, and practical invocation and maintenance cost. Stop if the workflow cannot preserve project boundaries or isolate its observations from research fixtures.
+
+## v2 · Conditional memory and procedural learning
 
 1. Build a task fingerprint from the intended action, likely mechanism, and observable environment. Use a deterministic index to find candidate lessons.
-2. Follow only relevant typed links for prerequisites, exceptions, conflicts, evidence, and supersession. Track visited IDs and cap expansion. Reconstruct a small decision packet with the claim, conditions, limitations, and provenance. If the necessary context exceeds the budget or cannot be verified, abstain and use current project evidence.
-3. Promote sanitized, transferable lessons through independent review. Record conditions, counterexamples, confidence and status, and subsequent transfer outcomes. Keep project-specific decisions and raw evidence local. Project rules and tests take precedence over retrieved claims.
+2. Support active recall on a scoped query and event-triggered recall on approved decision points such as a changed evaluation context. Show summary fields first, then follow relevant typed links for prerequisites, exceptions, conflicts, evidence, and supersession. Bound repeated queries and expansion, detect cycles, and return a complete decision packet or abstain when a required link cannot be resolved. No-match is a normal result.
+3. Promote sanitized transferable lessons through independent review. Preserve immutable evidence references and append corrections, status, confidence, and transfer outcomes. Exclude unbounded or automatic harvesting of project records.
+4. Convert a repeatable procedure into a project-approved executable check only after separate review and test evidence. A deterministic reflex can verify a declared condition such as ancestry or receipt identity. A retrieved suggestion can help select a check. Acceptance still follows the project's applicable gates.
 
 Examples of decision packets include separating process startup and serialization from native compute, checking whether evaluator drift made old evidence stale, distinguishing a callback firing from the work it was supposed to start, verifying worktree ancestry before advancing an accepted baseline, and checking whether cache prerequisites and invalidation conditions hold.
 
-## Proposed phases
+**Gate.** Freeze hypotheses, budgets, and annotated development and held-out fixtures. Begin with a retrieval-only pilot, then compare project-local, flat retrieval, and conditional retrieval in a controlled coding-agent pilot. Measure decision-context completeness, negative transfer, abstention, no-match behavior, trigger precision, and total cost per accepted task including failures, maintenance, and repeated retrieval. Use distractor-scale tests, ablations, and fresh longitudinal tasks. Pause if gains in retrieval quality come with unacceptable harm or overhead.
 
-1. Verify related work and the research gap. Freeze the protocol, comparison arms, measures, and budgets before evaluation.
-2. Build independently annotated synthetic fixtures and run a retrieval-only pilot. Check whether complete packets fit the budget before committing to coding-agent runs.
-3. Run a controlled coding-agent pilot with frozen tests and isolated sessions.
-4. Add controlled distractors and test scale, negative transfer, and the effects of removing filters or typed links.
-5. Measure longitudinal accumulation on fresh tasks with reviewed memory updates between rounds.
-6. Evaluate higher-order changes to retrieval policy separately. Require independent evaluation and approval, with versioned snapshots for rollback. The constitution and evaluator stay outside the policy's write authority.
-7. Prepare a sanitized reproducibility package and a report of positive, null, or negative outcomes. Release the package or a paper only after explicit authorization and review.
+## v3 · Governed meta-RSI
+
+Use versioned experience to propose changes to retrieval or routing, including whether to invoke a model and which model, version, or task family the policy is calibrated for. Route under measured uncertainty and abstain when evidence is weak. Monitor calibration, model drift, and cost. Use replay to compare exploration policies on recorded outcomes. Evaluate candidate policies for forward transfer and negative transfer on fresh held-out tasks.
+
+**Gate.** Compare with a frozen policy using independent review, fixed evaluators, and predeclared uncertainty and cost tolerances. A human approves reversible policy changes against versioned corpus and policy snapshots. Policy changes cannot amend the evaluator or constitution. Publish a sanitized reproducibility package or paper only after separate authorization and disclosure review. Stages carry no version or release-date commitments.
+
+The [research basis](RESEARCH.md) records how SIM, GUARD, RRSI, Dream-RSI, Harness², and AlphaEvolve informed existing safeguards and where the evidence stops. The [draft protocol](research/Z71Z-RSI-001.md) defines the proposed comparison. A full literature comparison and any novelty assessment remain open.

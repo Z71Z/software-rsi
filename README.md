@@ -21,7 +21,7 @@ Software RSI (Recursive Software Improvement) lets successive coding agents buil
 
 **Version 1.1.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
-[Draft v2 roadmap and research protocol](ROADMAP_V2.md)
+[Draft roadmap through v3 and research protocol](ROADMAP_V2.md)
 
 ## Quickstart
 
