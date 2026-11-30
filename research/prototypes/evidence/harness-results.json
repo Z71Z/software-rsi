@@ -1,0 +1,84 @@
+{
+  "development": {
+    "decision_point_adapter": {
+      "false_on_safe_empty": "0/2",
+      "per_case": {
+        "d1": [
+          "s01"
+        ],
+        "d2": [
+          "s02"
+        ],
+        "d3": [],
+        "d4": []
+      },
+      "precision": "2/2",
+      "recall": "2/2"
+    },
+    "flat_lexical_top1": {
+      "false_on_safe_empty": "1/2",
+      "per_case": {
+        "d1": [
+          "s01"
+        ],
+        "d2": [
+          "s02"
+        ],
+        "d3": [
+          "s02"
+        ],
+        "d4": []
+      },
+      "precision": "2/3",
+      "recall": "2/2"
+    },
+    "n": 4
+  },
+  "heldout": {
+    "decision_point_adapter": {
+      "false_on_safe_empty": "0/5",
+      "per_case": {
+        "h1": [
+          "s04"
+        ],
+        "h2": [],
+        "h3": [
+          "s05"
+        ],
+        "h4": [],
+        "h5": [],
+        "h6": [
+          "s01"
+        ],
+        "h7": [],
+        "h8": []
+      },
+      "precision": "3/3",
+      "recall": "3/3"
+    },
+    "flat_lexical_top1": {
+      "false_on_safe_empty": "3/5",
+      "per_case": {
+        "h1": [],
+        "h2": [
+          "s03"
+        ],
+        "h3": [
+          "s05"
+        ],
+        "h4": [
+          "s05"
+        ],
+        "h5": [],
+        "h6": [],
+        "h7": [
+          "s02"
+        ],
+        "h8": []
+      },
+      "precision": "1/4",
+      "recall": "1/3"
+    },
+    "n": 8
+  }
+}
