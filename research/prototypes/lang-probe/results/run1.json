@@ -1,0 +1,388 @@
+{
+ "concurrency": {
+  "go": {
+   "appended_reported": 660,
+   "events_in_log": 660,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected_unique": 660,
+   "lines": 660,
+   "reader_exit": 0,
+   "seconds": 5.04
+  },
+  "python": {
+   "appended_reported": 660,
+   "events_in_log": 660,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected_unique": 660,
+   "lines": 660,
+   "reader_exit": 0,
+   "seconds": 7.78
+  },
+  "rust": {
+   "appended_reported": 660,
+   "events_in_log": 660,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected_unique": 660,
+   "lines": 660,
+   "reader_exit": 0,
+   "seconds": 2.28
+  },
+  "ts-node": {
+   "appended_reported": 660,
+   "events_in_log": 660,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected_unique": 660,
+   "lines": 660,
+   "reader_exit": 0,
+   "seconds": 5.87
+  }
+ },
+ "conformance": {
+  "canonical_example_line": "{\"actor_role\":\"coordinator\",\"attempt\":1,\"event_id\":\"b0\",\"experiment_id\":\"x1\",\"payload\":{\"arm\":\"control\",\"task_class\":\"feature\",\"x_note\":\"caf\\u00e9 <&> \\ud83d\\ude00\"},\"schema\":\"rsi.event/1\",\"task_id\":\"t2\",\"ts\":\"2026-11-30T12:00:00Z\",\"type\":\"task.declared\"}",
+  "go": {
+   "failures": [],
+   "informative": {
+    "duplicate_json_key": 0
+   },
+   "log_bytes_identical_to_python": true,
+   "projection_bytes_identical_to_python": true
+  },
+  "oracle_semantic_agreement": true,
+  "python": {
+   "failures": [],
+   "informative": {
+    "duplicate_json_key": 0
+   },
+   "log_bytes_identical_to_python": true,
+   "projection_bytes_identical_to_python": true
+  },
+  "rust": {
+   "failures": [],
+   "informative": {
+    "duplicate_json_key": 0
+   },
+   "log_bytes_identical_to_python": true,
+   "projection_bytes_identical_to_python": true
+  },
+  "ts-node": {
+   "failures": [],
+   "informative": {
+    "duplicate_json_key": 0
+   },
+   "log_bytes_identical_to_python": true,
+   "projection_bytes_identical_to_python": true
+  }
+ },
+ "crash": {
+  "go": [
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.01,
+    "events": 144,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.01,
+    "events": 188,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.01,
+    "events": 213,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.01,
+    "events": 249,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.01,
+    "events": 272,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   }
+  ],
+  "python": [
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.05,
+    "events": 103,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.03,
+    "events": 150,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.06,
+    "events": 176,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.06,
+    "events": 205,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.06,
+    "events": 226,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   }
+  ],
+  "rust": [
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.0,
+    "events": 215,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.01,
+    "events": 273,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.0,
+    "events": 333,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.0,
+    "events": 389,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 0,
+    "append_after_s": 0.0,
+    "events": 430,
+    "project_exit": 0,
+    "stale_lockfile": false,
+    "torn_tail": false
+   }
+  ],
+  "ts-node": [
+   {
+    "append_after_exit": 4,
+    "append_after_s": 10.09,
+    "events": 106,
+    "project_exit": 0,
+    "stale_lockfile": true,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 4,
+    "append_after_s": 10.09,
+    "events": 146,
+    "project_exit": 0,
+    "stale_lockfile": true,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 4,
+    "append_after_s": 10.08,
+    "events": 160,
+    "project_exit": 0,
+    "stale_lockfile": true,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 4,
+    "append_after_s": 10.09,
+    "events": 194,
+    "project_exit": 0,
+    "stale_lockfile": true,
+    "torn_tail": false
+   },
+   {
+    "append_after_exit": 4,
+    "append_after_s": 10.08,
+    "events": 210,
+    "project_exit": 0,
+    "stale_lockfile": true,
+    "torn_tail": false
+   }
+  ]
+ },
+ "measurements": {
+  "big_log": {
+   "bytes": 4437010,
+   "events": 20000
+  },
+  "go": {
+   "append_cold_empty_log_ms_median": 4.52,
+   "bulk_append_fsync": {
+    "events": 1000,
+    "exit": 0,
+    "seconds": 10.073
+   },
+   "project_big": {
+    "median_ms": 302.6,
+    "min_ms": 294.83,
+    "n": 7,
+    "p95_ms": 307.83
+   },
+   "project_big_peak_rss_kb": 55660,
+   "startup_peak_rss_kb": 2860,
+   "startup_version": {
+    "median_ms": 1.86,
+    "min_ms": 1.66,
+    "n": 40,
+    "p95_ms": 5.15
+   }
+  },
+  "python": {
+   "append_cold_empty_log_ms_median": 27.21,
+   "bulk_append_fsync": {
+    "events": 1000,
+    "exit": 0,
+    "seconds": 15.127
+   },
+   "project_big": {
+    "median_ms": 614.42,
+    "min_ms": 603.67,
+    "n": 7,
+    "p95_ms": 626.59
+   },
+   "project_big_peak_rss_kb": 58556,
+   "startup_peak_rss_kb": 12208,
+   "startup_version": {
+    "median_ms": 22.44,
+    "min_ms": 21.78,
+    "n": 40,
+    "p95_ms": 26.39
+   }
+  },
+  "rust": {
+   "append_cold_empty_log_ms_median": 3.34,
+   "bulk_append_fsync": {
+    "events": 1000,
+    "exit": 0,
+    "seconds": 3.894
+   },
+   "project_big": {
+    "median_ms": 119.66,
+    "min_ms": 113.13,
+    "n": 7,
+    "p95_ms": 122.54
+   },
+   "project_big_peak_rss_kb": 52400,
+   "startup_peak_rss_kb": 2160,
+   "startup_version": {
+    "median_ms": 0.74,
+    "min_ms": 0.68,
+    "n": 40,
+    "p95_ms": 1.15
+   }
+  },
+  "ts-node": {
+   "append_cold_empty_log_ms_median": 109.54,
+   "bulk_append_fsync": {
+    "events": 1000,
+    "exit": 0,
+    "seconds": 9.284
+   },
+   "project_big": {
+    "median_ms": 415.01,
+    "min_ms": 399.77,
+    "n": 7,
+    "p95_ms": 421.82
+   },
+   "project_big_peak_rss_kb": 134888,
+   "startup_peak_rss_kb": 79416,
+   "startup_version": {
+    "median_ms": 89.81,
+    "min_ms": 81.2,
+    "n": 40,
+    "p95_ms": 95.95
+   }
+  }
+ },
+ "toolchains": {
+  "artifact_bytes": {
+   "go": 2326712,
+   "rust": 459752
+  },
+  "cpus": 20,
+  "fs": "ext2/ext3",
+  "go": "go version go1.25.0 linux/amd64",
+  "node": "v22.23.3",
+  "python": "3.14.4",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+ }
+}

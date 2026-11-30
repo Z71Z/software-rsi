@@ -1,6 +1,6 @@
 # RSI-R002 · Next-version architecture proposal
 
-**Date** · 2026-11-30 · **Status** · Proposal. Nothing here is implemented in the released skill. A bounded offline [prototype](prototypes/evidence/README.md) exercises the event contract, projection, recall adapter, and statistics. The evidence and options appear in the [review](RSI-R002-operational-evidence-review.md).
+**Date** · 2026-11-30 · **Status** · Proposal. **Amendment (2026-11-30).** Implementation language is decided separately in [RSI-R003](RSI-R003-language-decision.md). Wherever this document says "Python standard library", read it as a property of the research prototype, not a commitment. Nothing here is implemented in the released skill. A bounded offline [prototype](prototypes/evidence/README.md) exercises the event contract, projection, recall adapter, and statistics. The evidence and options appear in the [review](RSI-R002-operational-evidence-review.md).
 
 ## Design goals and non-goals
 
