@@ -5,8 +5,8 @@
 <h1 align="center">Software RSI</h1>
 
 <p align="center">
-  <strong>A coding-agent workflow inspired by Google and DeepMind's recursive self-improvement research.</strong><br>
-  Agents improve software through measurable experiments and shared memory of successes and failures.
+  <strong>Evidence-driven recursive improvement for software and agentic systems.</strong><br>
+  A released coding-agent skill and an experimental Go evidence core for studying how workflows improve through experience.
 </p>
 
 <p>
@@ -19,9 +19,49 @@ Software RSI (Recursive Software Improvement) lets successive coding agents buil
 
 **What it needs.** The skill runs one bounded experiment at a time. Repeated cycles, where one agent hands off to the next, need an orchestrator you authorize: a person who starts each session, or a scheduler and agent facilities your project permits. The skill creates no schedules and grants no permissions. Gains are not guaranteed, and a cycle can end with a rejected, inconclusive, or blocked result, which is recorded too.
 
-**Version 1.1.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
+**Released skill: v1.1.0** · [Source-available license](LICENSE) · [Skill instructions](SKILL.md) · [Experiment template](references/experiment.md) · [Research basis](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
 [Draft roadmap through v3 and research protocol](ROADMAP_V2.md) · [Research log](research/README.md)
+
+## Research update · December 1, 2026
+
+Software RSI is evolving from a bounded coding-agent experiment workflow toward a more general evidence substrate for improving the systems that surround AI models.
+
+| Track | Status |
+| --- | --- |
+| **[v1.1.0 coding-agent skill](https://github.com/zznorthstar/software-rsi/tree/v1.1.0)** | Released; installation and usage below remain unchanged. |
+| **[Experimental Go core](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130/rsi)** | Development research; not a production release. |
+| **[Evidence contract and conformance suite](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130/conformance)** | Language-neutral event contract, append-only evidence, reproducible projections and synthetic tests. Independent review pending. |
+| **LangGraph and other orchestrators** | Proposed integration research; not implemented. |
+
+### From software improvement to workflow improvement
+
+An orchestration framework such as LangGraph coordinates stateful execution, tools, conditional routes and human checkpoints. Software RSI could complement that execution layer by recording structured evidence, evaluating outcomes against explicit criteria, and informing future workflow decisions.
+
+```mermaid
+flowchart LR
+    A["Orchestrated execution"] --> B["RSI evidence"]
+    B --> C["Evaluation against baseline"]
+    C --> D["Reviewed lessons"]
+    D -->|"Authorized adaptation"| A
+```
+
+This is a proposed integration model, not an existing LangGraph adapter. The research question is whether evidence-guided adaptation can reduce redundant reasoning, improve context retrieval and delegation, and lower the cost of successful tasks without retraining model weights or expanding agent authority. Those benefits are hypotheses, not measured gains.
+
+The experimental Go CLI currently supports event validation, append, projection, reporting and synthetic legacy-receipt import. Its standard-library core is designed to remain independent of any particular agent host or orchestration framework.
+
+### Current evidence and limitations
+
+- Go and a separately implemented Python reference each passed **195/195 shared conformance cases** on Linux; both implementations, the contract and the tests were written by the same author.
+- The research packet reports detection of **12/12 planted mutations** and **11.2 million fuzz executions** without a detected failure. These checks concern implementation consistency, not agent productivity.
+- Native macOS and Windows runtime validation remains outstanding. Windows log operations are intentionally unsupported in the current slice.
+- No controlled experiment has yet demonstrated reduced token consumption, improved task success or productivity gains from the new core.
+
+Next steps are independent review, separately authored held-out fixtures, platform conformance and a controlled comparison of ordinary workflows against evidence-guided workflows. Any future orchestration adapter must preserve explicit authorization, privacy, evaluation integrity and bounded execution.
+
+**[Explore the research branch](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130)** · [Research log](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130/research/README.md) · [Evidence review](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130/research/RSI-R002-operational-evidence-review.md) · [Go architecture decision](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130/research/RSI-R003-language-decision.md) · [Conformance review packet](https://github.com/zznorthstar/software-rsi/tree/research/operational-evidence-next-architecture-20261130/conformance/REVIEW.md)
+
+The released skill described below remains the supported installation path. The experimental branch is published for inspection and research, not as an upgrade to v1.1.0.
 
 ## Quickstart
 
