@@ -1,0 +1,14 @@
+{"schema": "rsi.legacy-receipt/1", "receipt": 1, "path": "cue", "label": "selected", "lesson_ids": ["lesson-smoke"], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 2, "path": "cue", "label": "selected", "lesson_ids": ["lesson-smoke"], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 3, "path": "canonical", "label": "no-match", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 4, "path": "cue", "label": "unmapped", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 5, "path": "cue", "label": "unmapped", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 6, "path": "cue", "label": "unmapped", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 7, "path": "cue", "label": "missing_context", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 8, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 9, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 10, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 11, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 12, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 13, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}
+{"schema": "rsi.legacy-receipt/1", "receipt": 14, "path": "cue", "label": "invalid_input", "lesson_ids": [], "mode": "shadow", "injected_bytes": 0}

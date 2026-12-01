@@ -1,0 +1,89 @@
+{
+ "cross": {
+  "interop": [],
+  "mixed_concurrency": []
+ },
+ "impls": {
+  "go": {
+   "dynamic": {
+    "concurrency": [],
+    "external_sigkill": [],
+    "fault_injection": [],
+    "limits": [],
+    "lock_timeout": [],
+    "overflow": [],
+    "permutation": [],
+    "r002_oracle": [],
+    "unsafe_log": []
+   },
+   "external_sigkill": {
+    "append_seconds": 0.127,
+    "states": {
+     "complete": 1,
+     "unchanged": 9
+    }
+   },
+   "fault_injection": {
+    "after_lock": {
+     "killed": true,
+     "log_before_retry": "unchanged"
+    },
+    "after_write": {
+     "killed": true,
+     "log_before_retry": "full batch"
+    },
+    "partial:0": {
+     "complete_lines": 0,
+     "torn_tail": false
+    },
+    "partial:238": {
+     "complete_lines": 1,
+     "torn_tail": false
+    },
+    "partial:247": {
+     "complete_lines": 1,
+     "torn_tail": true
+    },
+    "partial:681": {
+     "complete_lines": 2,
+     "torn_tail": true
+    },
+    "partial:7": {
+     "complete_lines": 0,
+     "torn_tail": true
+    }
+   },
+   "static": {
+    "cases": 195,
+    "failures": []
+   }
+  },
+  "python": {
+   "dynamic": {
+    "concurrency": [],
+    "external_sigkill": [],
+    "limits": [],
+    "lock_timeout": [],
+    "overflow": [],
+    "permutation": [],
+    "r002_oracle": [],
+    "unsafe_log": []
+   },
+   "external_sigkill": {
+    "append_seconds": 0.401,
+    "states": {
+     "complete": 2,
+     "unchanged": 8
+    }
+   },
+   "static": {
+    "cases": 195,
+    "failures": []
+   }
+  }
+ },
+ "toolchain": {
+  "go": "go version go1.25.0 linux/amd64",
+  "python": "3.14.4"
+ }
+}

@@ -1,6 +1,25 @@
 # RSI-R003 · Architecture decision record: implementation language
 
-**Date** · 2026-11-30 · **Status** · Proposed. Owner decision pending. This record authorizes no runtime rewrite and does not ship S1.
+**Date** · 2026-11-30 · **Status** · **Accepted in part. Go was selected by the founder on 2026-11-30**; see [Founder decision](#founder-decision-2026-11-30). The original "Proposed" analysis below is unchanged. This record does not ship S1 and does not authorize a release, binary publication, installation, or live use.
+
+## Founder decision (2026-11-30)
+
+The founder selected **Go as the primary implementation language** for the next Software RSI core, runtime, and standalone CLI. Go is the selected language, not just the preferred candidate. The decision covers architecture and local development only. It does **not** approve any of the following:
+
+- publishing binaries
+- a binary distribution channel (gate L2)
+- a release
+- installing into `~/.agents`, `~/.claude`, or any live project
+- scheduling
+- any change to the public v1.1.0 skill
+
+Consequences recorded with the decision:
+
+- **Python's role narrows.** Python stays as the independent reference oracle and conformance-runner language, and as the evaluator and statistics layer. It also stays for migration compatibility, and `scripts/preflight.py` keeps shipping inside the v1.1.0 skill. No new Python production core is built, and no other runtime is added.
+- **Toolchain constraint.** Development uses the local Go 1.25.0 with `GOTOOLCHAIN=local GOPROXY=off`, the standard library only, and `CGO_ENABLED=0`. There are no downloads and no new dependencies. `golang.org/x/sys` is not used yet.
+- **Strict JSON without json/v2.** Decision 3 below made Go conditional on Go ≥ 1.27 strict `encoding/json/v2`. The development core instead uses its own strict RFC 8259 parser on stable standard-library APIs. It never relies on permissive `encoding/json` v1 behavior or on the experimental v2. The shared corpus and a fuzz target check the parser. Whether to swap it for json/v2 once a Go ≥ 1.27 toolchain is approved is an open review question; it is not a precondition for development.
+- **Release readiness stays deferred.** Readiness needs independent review of the parser and corpus, a verified toolchain, Windows locking (`LockFileEx`, which is currently refused with `E_PLATFORM`), and conformance on macOS and Windows. None of these is claimed. Linux is the only platform tested.
+- **Current state.** The S1 slice is documented in [`rsi/README.md`](../rsi/README.md), and the conformance suite in [`conformance/`](../conformance/CONTRACT.md).
 
 **Context** · Follows [RSI-R002](RSI-R002-architecture.md). The Python prototype in [`prototypes/evidence`](prototypes/evidence/README.md) is a research artifact, not a language commitment. The Software RSI workflow in the private engineering project is suspended until independent practical benefit is shown. Nothing here changes that.
 
